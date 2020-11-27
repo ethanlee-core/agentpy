@@ -6,7 +6,7 @@ Model Library
 .. toctree::
    :maxdepth: 3
 
-   Agentpy_Wealth_Transfer
-   Agentpy_Virus_Spread
-   Agentpy_Forest_Fire
-   Agentpy_Button_Network
+   agentpy_wealth_transfer
+   agentpy_virus_spread
+   agentpy_forest_fire
+   agentpy_button_network
