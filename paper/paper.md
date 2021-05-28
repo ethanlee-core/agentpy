@@ -3,7 +3,7 @@ title: 'AgentPy: A package for agent-based modeling in Python'
 tags:
   - Agent-based modeling
   - Complex systems
-  - Networks
+  - Computer simulation
   - Interactive computing
   - Python
 authors:
@@ -27,17 +27,19 @@ AgentPy is an open-source library for the development and analysis of agent-base
 
 # Statement of Need
 
-There are numerous modeling and simulation tools for agent-based models, each with their own particular focus and style [@Abar2017]. Notable examples are NetLogo [@Netlogo], which is written in Scala/Java and has become the most established tool in the field; and [Mesa](https://mesa.readthedocs.io/), a more recent framework that has popularized the development of agent-based models in Python.[^2]
+There are numerous modeling and simulation tools for agent-based models, each with their own particular focus and style [@Abar2017]. Notable examples are [NetLogo](https://ccl.northwestern.edu/netlogo/) [@Netlogo], which is written in Scala/Java and has become the most established tool in the field; and [Mesa](https://mesa.readthedocs.io/), a more recent framework that has popularized the development of agent-based models in Python.[^2]
 
-A main distinguishing feature of AgentPy is that it integrates the many different tasks of agent-based modeling within a single environment for interactive computing. This includes the creation of custom agent and model types; interactive simulations (similar to the traditional NetLogo interface); numeric experiments over multiple runs; and the subsequent data analysis of the output. All of these can be performed within a [Jupyter Notebook](https://jupyter.org/).
+AgentPy's main distinguishing feature is that it integrates the many different tasks of agent-based modeling within a single environment for interactive computing. This includes the creation of custom agent and model types, interactive simulations (\autoref{fig:interactive}) similar to the traditional NetLogo interface, numeric experiments over multiple runs, and the subsequent data analysis of the output. All of these can be performed within a [Jupyter Notebook](https://jupyter.org/).
 
-The software is further designed for scientific applications, and includes tools for parameter sampling (similar to NetLogo's BehaviorSpace), Monte Carlo experiments, random number generation, parallel computing, and sensitivity analysis. Beyond these built-in features, AgentPy is also designed for compatibility with established Python packages like [EMA Workbench](https://emaworkbench.readthedocs.io/), [NetworkX](https://networkx.org/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [SALib](https://salib.readthedocs.io/), [SciPy](https://www.scipy.org/), and [seaborn](https://seaborn.pydata.org/).
+The software is further designed for scientific applications, and includes tools for parameter sampling (similar to NetLogo's BehaviorSpace), Monte Carlo experiments, random number generation, parallel computing, and sensitivity analysis. Beyond these built-in features, AgentPy is also designed for compatibility with established Python libraries like [EMA Workbench](https://emaworkbench.readthedocs.io/), [NetworkX](https://networkx.org/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [SALib](https://salib.readthedocs.io/), [SciPy](https://www.scipy.org/), and [seaborn](https://seaborn.pydata.org/).
+
+![An interactive simulation of Schelling's segregation model in a Jupyter Notebook.\label{fig:interactive}](ips_segregation.png){ width=80% }
 
 # Basic structure
 
 The AgentPy framework follows a nested structure that is illustrated in \autoref{fig:structure}. The basic building blocks are the agents, which can be placed within (multiple) environments with different topologies such as a network, a spatial grid, or a continuous space. Models are used to initiate these objects, perform a simulation, and record data. Experiments can run a model over multiple iterations and parameter combinations. The resulting output data can then be saved and re-arranged for analysis and visualization.
 
-![Nested structure of the AgentPy framework.\label{fig:structure}](docs/graphics/structure.png){ width=60% }
+![Nested structure of the AgentPy framework.\label{fig:structure}](structure.png){ width=80% }
 
 # Model example
 
@@ -103,9 +105,9 @@ import seaborn as sns
 sns.histplot(data=results.variables.MoneyAgent, binwidth=1)
 ```
 
-![Histogram of the agents' wealth in the model example.\label{fig:boltzmann}](docs/graphics/boltzmann.pdf){ width=50% }
+![Histogram of the agents' wealth in the model example.\label{fig:boltzmann}](boltzmann.pdf){ width=60% }
 
-More examples - including spatial environments, networks, stochastic processes, interactive simulation interfaces, animations, and sensitivity analysis - can be found in the [model library](https://agentpy.readthedocs.io/en/stable/model_library.html) and [user guides](https://agentpy.readthedocs.io/en/stable/guide.html) of the documentation. For questions and ideas, please visit the [discussion forum](https://github.com/JoelForamitti/agentpy/discussions).[^4]
+More examples - including spatial environments, networks, stochastic processes, interactive simulations (see \autoref{fig:interactive}), animations, and sensitivity analysis - can be found in the [model library](https://agentpy.readthedocs.io/en/stable/model_library.html) and [user guides](https://agentpy.readthedocs.io/en/stable/guide.html) of the documentation. For questions and ideas, please visit the [discussion forum](https://github.com/JoelForamitti/agentpy/discussions).[^4]
 
 [^1]: Link to the AgentPy documentation: [https://agentpy.readthedocs.io](https://agentpy.readthedocs.io)
 [^2]: Link to the Mesa documentation: [https://mesa.readthedocs.io](https://mesa.readthedocs.io)
